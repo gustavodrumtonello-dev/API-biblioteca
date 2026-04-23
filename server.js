@@ -1,25 +1,23 @@
-// Importação das dependências
 const express = require('express');
 const cors = require('cors');
 
-// Inicialização do App
+// Criando a aplicação
 const app = express();
+
+// Habilitando o CORS
+app.use(cors());
+
+// Definindo a porta
 const PORT = 3000;
 
-// Configuração de Middlewares
-app.use(cors()); // Permite que outros domínios acessem sua API
-app.use(express.json()); // Permite que a API entenda JSON
-
-// Definição da Rota GET (Boas-vindas)
+// Rota GET simples
 app.get('/', (req, res) => {
-    return res.status(200).json({
-        message: "Bem-vindo à nossa API REST!",
-        status: "Online",
-        timestamp: new Date().toISOString()
+    res.json({
+        mensagem: 'Bem-vindo à API Biblioteca!'
     });
 });
 
-// Inicialização do Servidor
+// Iniciando o servidor
 app.listen(PORT, () => {
-    console.log(`🚀 Servidor rodando em http://localhost:${PORT}`);
+    console.log(`Servidor rodando em http://localhost:${PORT}`);
 });
